@@ -1,3 +1,4 @@
+
 // Name: Eliza Maame Yaa Dansoa Appiah
 // Student ID: 22456519
 // Question: 1 - Encapsulation
@@ -31,11 +32,31 @@ public class WalletTest {
         // Test withdrawal larger than balance
         System.out.println("Insufficient balance: " + wallet1.withdraw(3000, "1234"));
 
+        // Add extra money to test the daily limit independently
+        System.out.println("Extra deposit: " + wallet1.deposit(4000));
+
         // Test withdrawal that breaks daily limit
         System.out.println("Daily limit exceeded: " + wallet1.withdraw(4000, "1234"));
 
-        // Test PIN change
-        System.out.println("PIN changed: " + wallet1.changePin("1234", "4321"));
+        // Test transfer to null
+        System.out.println("Transfer to null: "
+                + wallet1.transfer(null, 100, "1234"));
+
+        // Test transfer to same wallet
+        System.out.println("Transfer to same wallet: "
+                + wallet1.transfer(wallet1, 100, "1234"));
+
+        // Test incorrect old PIN
+        System.out.println("Wrong old PIN: "
+                + wallet1.changePin("9999", "5678"));
+
+        // Test invalid new PIN
+        System.out.println("Invalid new PIN: "
+                + wallet1.changePin("1234", "567"));
+
+        // Test successful PIN change
+        System.out.println("PIN changed: "
+                + wallet1.changePin("1234", "4321"));
 
         // Test invalid phone number
         try {
