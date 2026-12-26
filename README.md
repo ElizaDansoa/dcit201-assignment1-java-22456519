@@ -142,3 +142,59 @@ Kofi Asare worked 180.0 hours.
 Abena Owusu made sales of GHS 10000.00.
 Yaw Boateng is on a fixed stipend of GHS 1,200.
 ```
+
+\## Question 4 – Abstraction (Student Notification Service)
+
+### Why Notification Is an Abstract Class
+
+The `Notification` class is abstract because it provides a common structure for all notification types. It contains shared fields such as recipient and message, together with common methods such as `send()`. However, different notification channels have different ways of validating recipients, identifying their channels and calculating costs. These methods are declared abstract so that each subclass provides its own implementation.
+
+An abstract class is suitable because all notification types share common attributes and behaviour, but they do not all work in exactly the same way.
+
+### Why Schedulable Is an Interface
+
+`Schedulable` is an interface because it defines a behaviour that certain notification types can perform. SMS and Email notifications can be scheduled, while Push notifications cannot. Using an interface allows classes that support scheduling to implement that behaviour without forcing every notification type to support it.
+
+### Experiment: Creating an Object of an Abstract Class
+
+I attempted to create an object of the abstract `Notification` class directly in the main method.
+
+**Code used:**
+
+```java
+Notification notice = new Notification(
+    "0241234567", "Hello student");
+```
+
+**Compiler error received:**
+
+```text
+NotificationTest.java:63: error: Notification is abstract; cannot be instantiated
+        Notification notice = new Notification(
+                              ^
+1 error
+```
+
+**Explanation:**
+
+The compiler produced this error because the Notification class is abstract and cannot be instantiated directly. An abstract class may contain abstract methods that have no implementation. Therefore, objects must be created from concrete subclasses such as SmsNotification, EmailNotification and PushNotification.
+
+### Program Output
+
+```text
+NOTIFICATION RESULTS
+==============================
+Channel: SMS | Recipient: 0241234567 | Message: Your examination timetable is ... | Cost: GHS 0.05
+Channel: SMS | Recipient: 0559876543 | Message: This is a long notification me... | Cost: GHS 0.10
+Channel: Email | Recipient: student@gmail.com | Message: Your registration has been con... | Cost: GHS 0.00
+Channel: Push Notification | Recipient: tok_1234567890 | Message: You have received a new facult... | Cost: GHS 0.00
+Failed: Invalid recipient for SMS
+
+Total Notification Cost: GHS 0.15
+
+SCHEDULING RESULTS
+==============================
+SMS scheduled for 2026-12-28 09:00
+SMS scheduled for 2026-12-28 09:00
+Email scheduled for 2026-12-28 09:00
+```
