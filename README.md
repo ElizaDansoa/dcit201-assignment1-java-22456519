@@ -36,7 +36,25 @@ The class does not have a getPin() method because the PIN is private and confide
 
 If the balance were public, any part of the program could change it directly without using the deposit or withdrawal methods. Someone could increase the balance without depositing money or reduce it without making a withdrawal. This would bypass the wallet's security checks and could lead to incorrect balances and fraudulent transactions.
 
+## Program output 
+Valid deposit: true
+Invalid deposit: false
+Wrong PIN: false
+Successful withdrawal: true
+Successful transfer: true
+Insufficient balance: false
+Extra deposit: true
+Daily limit exceeded: false
+Transfer to null: false
+Transfer to same wallet: false
+Wrong old PIN: false
+Invalid new PIN: false
+PIN changed: true
+Invalid phone caught: Invalid phone number
 
+Final wallet details:
+Ama Mensah (024****567): GHS 6500.00
+Kofi Asare (055****543): GHS 1000.00
 
 \## Question 2 – Inheritance (Transport Fares)
 
@@ -198,3 +216,33 @@ SMS scheduled for 2026-12-28 09:00
 SMS scheduled for 2026-12-28 09:00
 Email scheduled for 2026-12-28 09:00
 ```
+
+## How to Compile and Run the Programs
+
+### Question 1 – Encapsulation
+cd q1-encapsulation
+javac *.java
+java WalletTest
+
+### Question 2 – Inheritance
+cd q2-inheritance
+javac *.java
+java VehicleTest
+
+### Question 3 – Polymorphism
+cd q3-polymorphism
+javac *.java
+java PayrollTest
+
+### Question 4 – Abstraction
+cd q4-abstraction
+javac *.java
+java NotificationTest
+
+## GitHub Repository
+
+Repository Link: https://github.com/ElizaDansoa/dcit201-assignment1-java-22456519
+
+## AI Use Statement
+
+I used ChatGPT as a learning assistant to understand Java concepts, plan the structure of my classes, and troubleshoot programming errors. I reviewed the explanations, tested the programs, and made corrections to ensure that I understood how the code works.
