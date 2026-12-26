@@ -101,3 +101,44 @@ Fare for 20 km: GHS 45.00
 Reg: GR-7890-24 | Capacity: 40 | Company: VIP Jeoun | Wi-Fi: Yes
 Fare for 20 km: GHS 75.00
 ```
+
+\## Question 3 – Polymorphism (Staff Payroll)
+
+### Compile-time Polymorphism
+
+Compile-time polymorphism is demonstrated through method overloading in the `Payroll` class. The `calculateBonus()` method has two versions. One accepts an Employee object and calculates a 10% bonus, while the other accepts an Employee object and a percentage. Java determines which method to execute based on the arguments provided.
+
+### Run-time Polymorphism
+
+Run-time polymorphism is demonstrated through method overriding in the employee subclasses. The `HourlyEmployee` and `CommissionEmployee` classes override the `calculatePay()` method, while the subclasses also provide their own implementation of `getRole()`. The `Intern` class overrides `getRole()`.
+
+The `totalPayroll()` method uses a loop to call `calculatePay()` on each employee. Java selects the correct overridden method depending on the actual object.
+
+### Why Each Employee Displays the Correct Role
+
+Although the array is declared as `Employee[]`, it stores objects of different subclasses, including `HourlyEmployee`, `CommissionEmployee`, and `Intern`.
+
+When `toString()` is called, it uses `getRole()` and `calculatePay()`. Java checks the actual object type at run time and executes the appropriate overridden methods. This allows each employee to display the correct role and salary even though all objects are stored in the same Employee array.
+
+### Program Output
+
+```text
+STAFF PAYROLL
+==============================
+Staff ID: ST001 | Name: Ama Mensah | Role: Salaried | Pay: GHS 5000.00
+Staff ID: ST002 | Name: Kofi Asare | Role: Hourly | Pay: GHS 3800.00
+Staff ID: ST003 | Name: Abena Owusu | Role: Commission | Pay: GHS 2500.00
+Staff ID: ST004 | Name: Yaw Boateng | Role: Intern | Pay: GHS 1200.00
+
+Total Payroll: GHS 12500.00
+
+BONUS CALCULATIONS
+10% Bonus: GHS 500.00
+15% Bonus: GHS 750.00
+
+EMPLOYEE DESCRIPTIONS
+Ama Mensah is a salaried employee.
+Kofi Asare worked 180.0 hours.
+Abena Owusu made sales of GHS 10000.00.
+Yaw Boateng is on a fixed stipend of GHS 1,200.
+```
