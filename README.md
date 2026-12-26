@@ -36,3 +36,68 @@ The class does not have a getPin() method because the PIN is private and confide
 
 If the balance were public, any part of the program could change it directly without using the deposit or withdrawal methods. Someone could increase the balance without depositing money or reduce it without making a withdrawal. This would bypass the wallet's security checks and could lead to incorrect balances and fraudulent transactions.
 
+
+
+\## Question 2 – Inheritance (Transport Fares)
+
+### Class Hierarchy
+
+The following diagram shows how the vehicle classes are related through inheritance.
+
+```text
+                  Vehicle
+                 /   |    \
+                /    |     \
+           Trotro   Taxi   IntercityBus
+                              |
+                              |
+                            VipBus
+```
+
+The Vehicle class is the parent class containing common attributes and methods shared by all vehicles. Trotro, Taxi and IntercityBus inherit directly from Vehicle, while VipBus inherits from IntercityBus.
+
+### Experiment: Overriding a Final Method
+
+I attempted to override the `getRegistrationNumber()` method in the Taxi class.
+
+**Code used:**
+
+```java
+@Override
+public String getRegistrationNumber() {
+    return "Taxi Registration";
+}
+```
+
+**Compiler error received:**
+
+```text
+Taxi.java:32: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+public String getRegistrationNumber() {
+              ^
+overridden method is final
+1 error
+```
+
+**Explanation:**
+
+The compiler produced this error because the `getRegistrationNumber()` method was declared as `final` in the Vehicle class. In Java, a final method cannot be overridden by its subclasses. This prevents child classes such as Taxi from changing the implementation of that method. It ensures that the registration number is accessed consistently across all vehicle types.
+
+### Program Output
+
+```text
+Reg: GR-1234-24 | Capacity: 15
+Fare for 20 km: GHS 35.00
+--------------------------------
+Reg: GR-5678-24 | Capacity: 18 | Route: Madina - Accra
+Fare for 20 km: GHS 21.00
+--------------------------------
+Reg: GR-9012-24 | Capacity: 4 | Air-conditioned: Yes
+Fare for 20 km: GHS 48.00
+--------------------------------
+Reg: GR-3456-24 | Capacity: 50 | Company: STC
+Fare for 20 km: GHS 45.00
+--------------------------------
+Reg: GR-7890-24 | Capacity: 40 | Company: VIP Jeoun | Wi-Fi: Yes
+Fare for 20 km: GHS 75.00
+```
